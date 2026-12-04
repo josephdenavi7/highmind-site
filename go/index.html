@@ -47,7 +47,7 @@
   .hook { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--amber); background: rgba(255,184,48,.09); border: 1px solid rgba(255,184,48,.28); border-radius: 999px; padding: 7px 13px; }
   .hook i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
 
-  h1 { margin-top: 16px; font-size: clamp(36px, 10.4vw, 48px); line-height: 1.02; font-weight: 800; letter-spacing: -.045em; }
+  h1 { margin-top: 30px; font-size: clamp(36px, 10.4vw, 48px); line-height: 1.02; font-weight: 800; letter-spacing: -.045em; }
   h1 .accent { display: block; color: var(--teal); }
 
   .ring { position: relative; width: min(176px, 46vw); aspect-ratio: 1; margin-top: 22px; }
@@ -65,21 +65,28 @@
   .lede { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--muted); max-width: 22em; }
   .lede b { color: var(--text); font-weight: 600; }
 
-  .cta { position: relative; overflow: hidden; margin-top: 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none;
-    background: var(--teal); color: #03130F; border-radius: 20px; padding: 19px 22px; font-weight: 700; font-size: 18px; letter-spacing: -.01em;
+  .cta { position: relative; overflow: hidden; margin-top: 22px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; text-decoration: none;
+    background: var(--teal); color: #03130F; border-radius: 22px; padding: 18px 22px; font-weight: 700; font-size: 27px; letter-spacing: -.025em;
     box-shadow: 0 18px 48px -14px rgba(0,196,161,.7), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .15s ease, box-shadow .2s ease; }
   .cta:active { transform: scale(.98); }
-  .cta svg { width: 24px; height: 24px; flex: none; }
+  .cta > svg { width: 38px; height: 38px; flex: none; margin-top: -3px; }
+  .cta-wrap { position: relative; width: 100%; }
+  .cta-wrap::before { content: ""; position: absolute; inset: 22px -6px -6px; border-radius: 28px; background: rgba(0,196,161,.35); filter: blur(22px); animation: pulse 2.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
   .cta .t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; text-align: left; }
-  .cta .t small { font-size: 12px; font-weight: 600; opacity: .72; letter-spacing: .01em; }
+  .cta .t small { font-size: 13px; font-weight: 600; opacity: .8; letter-spacing: .01em; margin-bottom: 2px; }
   .cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); animation: sheen 4.5s ease-in-out 1.6s infinite; }
   @keyframes sheen { 0% { left: -40%; } 22%, 100% { left: 130%; } }
-  .sub { margin-top: 12px; font-size: 13px; color: var(--faint); }
+  .trust { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .trust span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .trust svg { width: 14px; height: 14px; color: var(--teal); }
 
-  .points { margin-top: 26px; width: 100%; display: grid; gap: 10px; text-align: left; }
-  .pt { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 16px; background: rgba(14,27,42,.72); border: 1px solid rgba(234,241,247,.07); font-size: 14.5px; color: var(--muted); line-height: 1.35; }
-  .pt i { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c); box-shadow: 0 0 12px var(--c); }
-  .pt b { color: var(--text); font-weight: 600; }
+  .ben { margin-top: 30px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid rgba(234,241,247,.08); padding-top: 22px; }
+  .ben > div { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 6px; }
+  .ben > div + div { border-left: 1px solid rgba(234,241,247,.08); }
+  .ben svg { width: 24px; height: 24px; margin-bottom: 4px; }
+  .ben b { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -.01em; line-height: 1.2; }
+  .ben span { font-size: 12.5px; color: var(--faint); line-height: 1.35; }
 
   .foot { margin-top: auto; padding-top: 30px; font-size: 12.5px; color: var(--faint); line-height: 1.7; }
   .foot a { color: var(--muted); text-decoration: none; }
@@ -92,7 +99,7 @@
   @media (min-height: 860px) { .page { padding-top: calc(40px + env(safe-area-inset-top, 0px)); } }
   @media (prefers-reduced-motion: reduce) {
     .rv { animation: none; opacity: 1; transform: none; }
-    .ring .halo, .cta::after { animation: none; }
+    .ring .halo, .cta::after, .cta-wrap::before { animation: none; }
     #arc { transition: none; }
   }
 </style>
@@ -102,7 +109,6 @@
 <main class="page">
   <a class="brand rv" href="https://highmind.com.au/" aria-label="highmind home"><img src="data:image/webp;base64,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" alt="" width="112" height="110"><span>highmind</span></a>
 
-  <p class="hook rv d1"><i></i>Third coffee. Still can't focus?</p>
   <h1 class="rv d1">Stop reaching for <span class="accent">another coffee.</span></h1>
 
   <div class="ring rv d2" role="img" aria-label="An example Focus Score rising from 54 to 83 after a short walk.">
@@ -124,16 +130,16 @@
 
   <p class="lede rv d3">highmind knows what actually gets <b>your</b> focus back, and tells you before it drops.</p>
 
-  <a class="cta rv d4" id="cta" href="https://apps.apple.com/app/apple-store/id6763717586?pt=128827743&amp;ct=meta&amp;mt=8">
+  <div class="cta-wrap rv d4"><a class="cta" id="cta" href="https://apps.apple.com/app/apple-store/id6763717586?pt=128827743&amp;ct=meta&amp;mt=8">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.18-.02 1.93-1.08 2.66-2.15.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5ZM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21Z"/></svg>
-    <span class="t"><small>Free on iPhone</small>Download on the App Store</span>
-  </a>
-  <p class="sub rv d4">Opens the official App Store listing.</p>
+    <span class="t"><small>Download on the</small>App Store</span>
+  </a></div>
+  <p class="trust rv d4"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your data, owned by you</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>iPhone</span></p>
 
-  <div class="points rv d5">
-    <div class="pt" style="--c:#A68BFF"><i></i><span><b>Reads what you already give off.</b> Sleep and heart from Apple Health, meetings from your calendar.</span></div>
-    <div class="pt" style="--c:#FFB830"><i></i><span><b>Calls your dip before it hits.</b> Know when to push and when to recover.</span></div>
-    <div class="pt" style="--c:#3D9EFF"><i></i><span><b>Your data stays yours.</b> No employer ever sees it.</span></div>
+  <div class="ben rv d5">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FFB830"><path d="M3 17l5-5 4 3 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Push at your peak</b><span>See when you're sharpest</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#3D9EFF"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Beat the 3pm wall</b><span>A heads-up before the dip</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#00C4A1"><path d="M4 12a8 8 0 1 0 2.3-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Bounce back fast</b><span>What works for you, not a list</span></div>
   </div>
 
   <p class="foot">Made in Melbourne &middot; <a href="https://highmind.com.au/">highmind.com.au</a> &middot; <a href="https://peat-rib-102.notion.site/highmind-Privacy-Policy-3d098894df1281ba95fce1fcac2b5803" target="_blank" rel="noopener">Privacy</a></p>
