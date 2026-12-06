@@ -62,14 +62,6 @@
   .ring-d.on { opacity: 1; transform: none; }
   .ring-d .num2 { font-weight: 800; }
 
-  .store { margin-top: 26px; width: 100%; background: var(--card); border: 1px solid rgba(234,241,247,.08); border-radius: 20px; padding: 16px 18px; text-align: left; }
-  .store-k { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
-  .store-row { margin-top: 12px; display: flex; align-items: center; gap: 14px; }
-  .store-row img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
-  .store-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .store-t b { font-size: 18px; font-weight: 700; color: var(--text); }
-  .store-t span { font-size: 14px; color: var(--muted); }
-  .store-t em { font-style: normal; font-size: 12.5px; color: var(--faint); }
   .lede { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--muted); max-width: 22em; }
   .lede b { color: var(--text); font-weight: 600; }
 
@@ -114,14 +106,22 @@
 
   <h1 class="rv d1">Stop reaching for <span class="accent">another coffee.</span></h1>
 
-
-  <div class="store rv d2" aria-label="What you will see on the App Store">
-    <p class="store-k">On the App Store</p>
-    <div class="store-row">
-      <img src="data:image/webp;base64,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" alt="highmind app icon" width="64" height="64">
-      <div class="store-t"><b>highmind</b><span>know when your focus will drop</span><em>Health &amp; Fitness &middot; Free &middot; iPhone</em></div>
+  <div class="ring rv d2" role="img" aria-label="An example Focus Score.">
+    <div class="halo"></div>
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FF2D6"/><stop offset="1" stop-color="#00C4A1"/></linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="120" cy="120" r="100" fill="none" stroke="#162230" stroke-width="14"/>
+      <circle id="arc" cx="120" cy="120" r="100" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="83 100" transform="rotate(-90 120 120)" filter="url(#glow)"/>
+    </svg>
+    <div class="ring-in">
+      <span class="ring-n" id="n">83</span>
+      <span class="ring-l">Focus Score</span>
     </div>
   </div>
+
   <p class="lede rv d3">highmind knows what actually gets your focus back. It learns from your sleep, heart rate and workday.</p>
 
   <div class="cta-wrap rv d4"><a class="cta" id="cta" href="https://apps.apple.com/app/apple-store/id6763717586?pt=128827743&amp;ct=meta&amp;mt=8">
@@ -130,6 +130,11 @@
   </a></div>
   <p class="trust rv d4"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Free</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your data, owned by you</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>iPhone</span></p>
 
+  <div class="ben rv d5">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#FFB830"><path d="M3 17l5-5 4 3 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>One Focus Score</b><span>Sleep, HRV and heart rate together</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#3D9EFF"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Your dip times</b><span>When focus tends to drop</span></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" style="color:#00C4A1"><path d="M4 12a8 8 0 1 0 2.3-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>What works for you</b><span>Learned from your own data</span></div>
+  </div>
 
   <p class="foot">Made in Melbourne &middot; <a href="https://highmind.com.au/">highmind.com.au</a> &middot; <a href="https://peat-rib-102.notion.site/highmind-Privacy-Policy-3d098894df1281ba95fce1fcac2b5803" target="_blank" rel="noopener">Privacy</a></p>
 </main>
@@ -167,7 +172,6 @@
   // Score animation: 54 rises to 83, then the before/after chip appears.
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var arc = document.getElementById("arc"), n = document.getElementById("n"), d = document.getElementById("d") || { classList: { add: function(){}, remove: function(){} } };
-  if (!arc || !n) return;
   var from = 54, to = 83;
   arc.style.transition = "none"; arc.setAttribute("stroke-dasharray", from + " 100");
   n.textContent = from; d.classList.remove("on");
