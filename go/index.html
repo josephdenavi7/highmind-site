@@ -155,6 +155,26 @@
     document.getElementById("cta").href = "https://apps.apple.com/app/apple-store/id6763717586?pt=128827743&ct=" + ct + "&mt=8";
   } catch (e) {}
 
+  // Anonymous counting (PostHog, same project as the extension): page viewed, App Store button tapped.
+  // No cookies, no storage, no person profiles. A random id per page load only links the view to the tap.
+  try {
+    var pid = Math.random().toString(36).slice(2) + Date.now().toString(36), t0 = Date.now();
+    var send = function (ev, extra) {
+      var props = { utm_content: (q && q.get("utm_content")) || null, utm_source: (q && q.get("utm_source")) || null,
+        ct: typeof ct === "string" ? ct : null, $current_url: location.origin + location.pathname, $process_person_profile: false };
+      for (var k in extra) props[k] = extra[k];
+      var body = JSON.stringify({ api_key: "phc_rEF3vS8bo8DCUzaLZGaYfL2enfFfapkGrHarwnTgwbkD", event: ev, distinct_id: "go_" + pid, properties: props });
+      var url = "https://us.i.posthog.com/i/v0/e/";
+      if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "text/plain" })))) {
+        fetch(url, { method: "POST", body: body, keepalive: true, mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
+      }
+    };
+    send("go_page_view", {});
+    document.getElementById("cta").addEventListener("click", function () {
+      send("go_store_tap", { seconds_on_page: Math.round((Date.now() - t0) / 1000) });
+    });
+  } catch (e) {}
+
   // Score animation: 54 rises to 83, then the before/after chip appears.
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var arc = document.getElementById("arc"), n = document.getElementById("n"), d = document.getElementById("d");
