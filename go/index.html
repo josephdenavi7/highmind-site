@@ -98,8 +98,15 @@
       }
     };
     send("go_page_view", {});
-    document.getElementById("cta").addEventListener("click", function () {
+    // In Instagram and Facebook's in-app browser the page is frozen the moment the App Store opens,
+    // so send the tap first, then open the App Store a moment later (max 300 ms).
+    document.getElementById("cta").addEventListener("click", function (e) {
+      var href = this.href, gone = false;
       send("go_store_tap", { seconds_on_page: Math.round((Date.now() - t0) / 1000) });
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      var go = function () { if (!gone) { gone = true; location.href = href; } };
+      setTimeout(go, 300);
     });
   } catch (e) {}
 })();
