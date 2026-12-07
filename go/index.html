@@ -98,10 +98,19 @@
       }
     };
     send("go_page_view", {});
+    // How long people stay: a check-in at 3 and 10 seconds (works even if the leave event never fires),
+    // plus a leave event with the exact time when the page is closed or hidden.
+    var tapped = false, left = false;
+    setTimeout(function () { if (!tapped && !left && document.visibilityState === "visible") send("go_dwell_3s", {}); }, 3000);
+    setTimeout(function () { if (!tapped && !left && document.visibilityState === "visible") send("go_dwell_10s", {}); }, 10000);
+    var leave = function () { if (tapped || left) return; left = true; send("go_page_leave", { seconds_on_page: Math.round((Date.now() - t0) / 1000) }); };
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") leave(); });
+    window.addEventListener("pagehide", leave);
     // In Instagram and Facebook's in-app browser the page is frozen the moment the App Store opens,
     // so send the tap first, then open the App Store a moment later (max 300 ms).
     document.getElementById("cta").addEventListener("click", function (e) {
       var href = this.href, gone = false;
+      tapped = true;
       send("go_store_tap", { seconds_on_page: Math.round((Date.now() - t0) / 1000) });
       if (e.metaKey || e.ctrlKey) return;
       e.preventDefault();
